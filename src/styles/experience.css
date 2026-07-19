@@ -6,8 +6,9 @@
    ========================================================= */
 
 /* Per-role accent hues (same L + C, varied hue — harmonious) */
-.exp[data-accent="jotform"] { --accent: oklch(0.74 0.16 50); }   /* warm amber */
-.exp[data-accent="token"]   { --accent: oklch(0.74 0.16 240); }  /* cool blue  */
+.exp[data-accent="jotform"]  { --accent: oklch(0.74 0.16 150); }  /* teal green */
+.exp[data-accent="token"]    { --accent: oklch(0.74 0.16 240); }  /* cool blue  */
+.exp[data-accent="trendyol"] { --accent: oklch(0.74 0.17 45); }   /* trendyol orange */
 
 /* two-column card: text + motif panel */
 .exp {
@@ -358,6 +359,103 @@
 
 
 /* =========================================================
+   MOTIF: Kafka topic fanning into consumers  (Trendyol)
+   Three partitions stream events left-to-right at staggered
+   offsets, fanning into two consumer services on the right.
+   ========================================================= */
+.topic {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  height: 100%;
+  margin-block: auto;
+}
+
+.topic__lanes {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.topic__lane {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.topic__lane-label {
+  flex-shrink: 0;
+  width: 1.4em;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  opacity: 0.45;
+}
+
+.topic__track {
+  position: relative;
+  flex: 1;
+  height: 9px;
+  border-radius: 99em;
+  overflow: hidden;
+  background-color: color-mix(in srgb, var(--c-light) calc(var(--glass-reflex-light) * 14%), transparent);
+}
+
+.topic__event {
+  position: absolute;
+  top: 0;
+  left: -22%;
+  width: 22%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--accent) 65%, transparent);
+  animation: topicEvent 2.6s var(--ease) infinite;
+}
+.topic__lane:nth-child(2) .topic__event { animation-delay: 0.65s; }
+.topic__lane:nth-child(3) .topic__event { animation-delay: 1.3s; }
+
+@keyframes topicEvent {
+  0%   { left: -22%; opacity: 0; }
+  12%  { opacity: 1; }
+  85%  { opacity: 1; }
+  100% { left: 100%; opacity: 0; }
+}
+
+.topic__consumers {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding-left: 0.9rem;
+  border-left: 1px solid color-mix(in srgb, var(--c-light) calc(var(--glass-reflex-light) * 16%), transparent);
+}
+
+.topic__consumer {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  opacity: 0.8;
+  white-space: nowrap;
+}
+
+.topic__consumer-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: var(--accent);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--accent) 70%, transparent);
+  animation: motifPulse 2.4s ease-in-out infinite;
+}
+.topic__consumer + .topic__consumer .topic__consumer-dot { animation-delay: 1.2s; }
+
+/* =========================================================
    RESPONSIVE — stack motif under text
    ========================================================= */
 @media (max-width: 760px) {
@@ -412,4 +510,12 @@ body:has(input[name="theme"][value="light"]:checked) .flow__link {
 
 body:has(input[name="theme"][value="light"]:checked) .flow__device {
   background-color: color-mix(in srgb, var(--c-dark) 6%, transparent);
+}
+
+body:has(input[name="theme"][value="light"]:checked) .topic__track {
+  background-color: color-mix(in srgb, var(--c-dark) 14%, transparent);
+}
+
+body:has(input[name="theme"][value="light"]:checked) .topic__consumers {
+  border-left-color: color-mix(in srgb, var(--c-dark) 14%, transparent);
 }
