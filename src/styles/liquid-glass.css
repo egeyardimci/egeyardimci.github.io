@@ -769,13 +769,6 @@ body.is-scrolled .switcher {
 
 .skill-card:hover::before { opacity: 1; }
 
-.skill-card__num {
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.2em;
-  opacity: 0.4;
-}
-
 .skill-card__title {
   font-size: 1.25rem;
   font-weight: 600;
